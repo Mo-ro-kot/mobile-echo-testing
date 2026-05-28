@@ -15,6 +15,9 @@ use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\SongController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\TestController;
+
+Route::get('/test', [TestController::class, 'test']);
 
 // Public Authentication Routes
 Route::post('/register', [AuthController::class, 'register'])->name('api.register');
@@ -42,7 +45,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // User Authentication Routes
     Route::post('/logout', [AuthController::class, 'logout'])->name('api.logout');
     Route::get('/me', [AuthController::class, 'me'])->name('api.me');
-    
+
     // User Management (admin only)
     Route::middleware('role:admin')->group(function () {
         Route::get('/users/by-role', [AuthController::class, 'usersByRole'])
@@ -173,4 +176,3 @@ if (app()->environment('local') || app()->environment('development') || env('APP
         return response()->json(['token' => $token, 'user_id' => $user->id, 'artist_id' => $artist->id]);
     });
 }
-
